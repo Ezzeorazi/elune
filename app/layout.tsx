@@ -4,6 +4,7 @@ import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import Snowfall from "@/components/christmas/Snowfall";
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
@@ -73,6 +74,7 @@ export default function RootLayout({
       className={`${cormorant.variable} ${jost.variable}`}
     >
       <body className="bg-cream text-dark antialiased">
+        <Snowfall />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

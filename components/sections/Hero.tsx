@@ -3,8 +3,10 @@
 import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import Link from "next/link";
+import ChristmasLights from "@/components/christmas/ChristmasLights";
+import { HangingOrnaments } from "@/components/christmas/Ornaments";
 
-export default function Hero() {
+export default function Hero({ christmas = false }: { christmas?: boolean }) {
   return (
     <section
       id="inicio"
@@ -18,6 +20,13 @@ export default function Hero() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full border border-soft-gold/20" />
       </div>
 
+      {christmas && (
+        <>
+          <ChristmasLights className="absolute top-16 md:top-20 inset-x-0 z-[1]" count={32} />
+          <HangingOrnaments className="top-24 md:top-28" />
+        </>
+      )}
+
       {/* Center content */}
       <div className="relative z-10 flex flex-col items-center text-center px-6 max-w-3xl">
         {/* Lotus */}
@@ -28,6 +37,17 @@ export default function Hero() {
         >
           <img src="/isotipo-elune-flor-loto.svg" alt="" className="h-12 md:h-16 w-auto mb-6" />
         </motion.div>
+
+        {christmas && (
+          <motion.span
+            className="text-shimmer font-sans text-[11px] sm:text-xs tracking-[0.45em] uppercase mb-4"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.1 }}
+          >
+            ✦ Navidad 2026 ✦
+          </motion.span>
+        )}
 
         {/* Brand name */}
         <motion.h1
@@ -75,10 +95,10 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.8 }}
         >
           <Link
-            href="/#navidad"
+            href={christmas ? "/#navidad" : "/#productos"}
             className="inline-block bg-dark text-cream font-sans text-sm tracking-[0.2em] uppercase px-8 py-3.5 hover:bg-soft-gold transition-colors duration-500"
           >
-            Colección Navidad
+            {christmas ? "Colección Navidad" : "Ver colección"}
           </Link>
           <Link
             href="/#eventos"

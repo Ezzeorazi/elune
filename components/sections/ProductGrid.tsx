@@ -2,8 +2,15 @@ import Image from "next/image";
 import Link from "next/link";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import type { Product } from "@/lib/types";
+import { Star } from "@/components/christmas/Ornaments";
 
-export default function ProductGrid({ products }: { products: Product[] }) {
+export default function ProductGrid({
+  products,
+  festive = false,
+}: {
+  products: Product[];
+  festive?: boolean;
+}) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
       {products.map((product, i) => {
@@ -14,7 +21,7 @@ export default function ProductGrid({ products }: { products: Product[] }) {
             <Link
               href={`/producto/${product.id}`}
               aria-label={`${cta}: ${product.name}`}
-              className="group relative flex flex-col h-full overflow-hidden rounded-sm transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-24px_rgba(44,40,37,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-gold focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+              className={`${festive ? "xmas-card ring-1 ring-soft-gold/30 " : ""}group relative flex flex-col h-full overflow-hidden rounded-sm transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-24px_rgba(44,40,37,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-gold focus-visible:ring-offset-2 focus-visible:ring-offset-cream`}
               style={{ background: product.bg }}
             >
               {/* Image area */}
@@ -33,6 +40,16 @@ export default function ProductGrid({ products }: { products: Product[] }) {
                       ELUNÈ
                     </span>
                   </div>
+                )}
+
+                {festive && (
+                  <span
+                    aria-hidden
+                    className="xmas-bulb absolute top-3 right-3 z-[3] drop-shadow-[0_0_6px_rgba(199,170,122,0.9)]"
+                    style={{ animationDelay: `${(i % 4) * 0.4}s` }}
+                  >
+                    <Star size={20} color="#E9D3A6" />
+                  </span>
                 )}
 
                 {/* Hover overlay with clear affordance */}

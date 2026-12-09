@@ -62,3 +62,73 @@ body {
 .nav-link:hover::after {
   width: 100%;
 }
+
+/* ─── Christmas animations (seasonal) ─────────────────────────────────────── */
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); filter: brightness(1.15); }
+  50% { opacity: 0.35; transform: scale(0.82); filter: brightness(0.8); }
+}
+@keyframes xmas-swing {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+@keyframes xmas-shimmer {
+  0% { background-position: 200% 50%; }
+  100% { background-position: -200% 50%; }
+}
+@keyframes xmas-sheen {
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  100% { transform: translateX(220%) skewX(-20deg); }
+}
+@keyframes xmas-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(8deg); }
+}
+@keyframes xmas-spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+.xmas-bulb {
+  animation: xmas-twinkle 1.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.xmas-swing {
+  animation: xmas-swing 3.2s ease-in-out infinite;
+  transform-origin: top center;
+}
+.xmas-float {
+  animation: xmas-float 6s ease-in-out infinite;
+}
+.xmas-spin-slow {
+  animation: xmas-spin-slow 18s linear infinite;
+}
+.text-shimmer {
+  background: linear-gradient(100deg, #8a6f45 0%, #C7AA7A 30%, #f3e3c3 50%, #C7AA7A 70%, #8a6f45 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: xmas-shimmer 5s linear infinite;
+}
+/* Light sweep across festive cards on hover */
+.xmas-card { position: relative; }
+.xmas-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 248, 230, 0.55), transparent);
+  transform: translateX(-120%) skewX(-20deg);
+  pointer-events: none;
+  z-index: 2;
+}
+.xmas-card:hover::after {
+  animation: xmas-sheen 0.9s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-bulb, .xmas-swing, .xmas-float, .xmas-spin-slow, .text-shimmer, .xmas-card:hover::after {
+    animation: none !important;
+  }
+}

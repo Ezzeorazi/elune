@@ -7,13 +7,14 @@ import InstagramFollow from "@/components/sections/InstagramFollow";
 import WhatsappCTA from "@/components/sections/WhatsappCTA";
 import Contact from "@/components/sections/Contact";
 import { getSettings } from "@/lib/data";
+import { isChristmasSeason } from "@/lib/season";
 
 export default async function Home() {
   const settings = await getSettings();
 
   return (
     <>
-      <Hero />
+      <Hero christmas={isChristmasSeason()} />
       <Products />
       <About />
       <BlogPreview />

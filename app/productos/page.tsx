@@ -4,17 +4,21 @@ import ProductGrid from "@/components/sections/ProductGrid";
 import { getProducts } from "@/lib/data";
 import { groupProducts } from "@/lib/productGroups";
 import type { Product } from "@/lib/types";
+import ChristmasLights from "@/components/christmas/ChristmasLights";
+import { FloatingOrnaments } from "@/components/christmas/Ornaments";
 
-function GroupSection({ id, eyebrow, title, products }: { id: string; eyebrow: string; title: string; products: Product[] }) {
+function GroupSection({ id, eyebrow, title, products, festive = false }: { id: string; eyebrow: string; title: string; products: Product[]; festive?: boolean }) {
   if (!products.length) return null;
   return (
-    <section id={id} className="scroll-mt-28 mb-20 md:mb-24">
-      <div className="mb-10 text-center md:text-left">
+    <section id={id} className={`scroll-mt-28 mb-20 md:mb-24 relative ${festive ? "bg-warm-beige/25 -mx-6 lg:-mx-12 px-6 lg:px-12 pb-14 overflow-hidden" : ""}`}>
+      {festive && <ChristmasLights className="-mx-6 lg:-mx-12 mb-10 w-auto" />}
+      {festive && <FloatingOrnaments />}
+      <div className="relative mb-10 text-center md:text-left">
         <span className="font-sans text-xs tracking-[0.4em] text-soft-gold uppercase block mb-2">{eyebrow}</span>
-        <h2 className="font-serif text-3xl md:text-4xl text-dark">{title}</h2>
+        <h2 className={`font-serif text-3xl md:text-4xl ${festive ? "text-shimmer" : "text-dark"}`}>{title}</h2>
         <div className="w-12 h-px bg-soft-gold mt-4 mx-auto md:mx-0" />
       </div>
-      <ProductGrid products={products} />
+      <div className="relative"><ProductGrid products={products} festive={festive} /></div>
     </section>
   );
 }
@@ -106,7 +110,7 @@ export default async function ProductosPage() {
           </p>
         </div>
 
-        <GroupSection id="navidad" eyebrow="Edición especial · Navidad 2026" title="Colección Navidad" products={christmas} />
+        <GroupSection id="navidad" eyebrow="Edición especial · Navidad 2026" title="Colección Navidad" products={christmas} festive />
         <GroupSection id="eventos" eyebrow="Regalos y eventos" title="Jabones personalizados para regalos y eventos" products={events} />
         <GroupSection id="coleccion" eyebrow="Para regalar y regalarse" title="Boxes y jabones artesanales" products={rest} />
 

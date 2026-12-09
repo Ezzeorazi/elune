@@ -3,22 +3,26 @@ import ScrollReveal from "@/components/ui/ScrollReveal";
 import ProductGrid from "@/components/sections/ProductGrid";
 import { getProducts } from "@/lib/data";
 import { groupProducts } from "@/lib/productGroups";
+import ChristmasLights from "@/components/christmas/ChristmasLights";
+import { FloatingOrnaments } from "@/components/christmas/Ornaments";
 
 function BlockHeader({
   eyebrow,
   title,
   text,
+  festive = false,
 }: {
   eyebrow: string;
   title: string;
   text: string;
+  festive?: boolean;
 }) {
   return (
     <ScrollReveal className="text-center mb-12 md:mb-16">
       <span className="font-sans text-xs tracking-[0.4em] text-soft-gold uppercase mb-4 block">
         {eyebrow}
       </span>
-      <h2 className="font-serif text-4xl md:text-6xl text-dark">{title}</h2>
+      <h2 className={`font-serif text-4xl md:text-6xl ${festive ? "text-shimmer" : "text-dark"}`}>{title}</h2>
       <p className="font-sans text-taupe text-base max-w-xl mx-auto leading-relaxed mt-6">
         {text}
       </p>
@@ -35,14 +39,17 @@ export default async function Products() {
   return (
     <section id="productos" className="bg-cream">
       {christmas.length > 0 && (
-        <div id="navidad" className="py-24 md:py-32 bg-warm-beige/25 scroll-mt-20">
-          <div className="max-w-7xl mx-auto px-6 lg:px-12">
+        <div id="navidad" className="relative pb-24 md:pb-32 bg-warm-beige/25 scroll-mt-20 overflow-hidden">
+          <ChristmasLights className="mb-14 md:mb-20" />
+          <FloatingOrnaments />
+          <div className="relative max-w-7xl mx-auto px-6 lg:px-12">
             <BlockHeader
               eyebrow="Edición especial · Navidad 2026"
               title="Colección Navidad"
+              festive
               text="Jabones artesanales con diseños navideños, listos para regalar: intercambios, regalos empresariales y detalles para toda la familia."
             />
-            <ProductGrid products={christmas.slice(0, 4)} />
+            <ProductGrid products={christmas.slice(0, 4)} festive />
             {christmas.length > 4 && (
               <ScrollReveal className="text-center mt-12">
                 <Link
