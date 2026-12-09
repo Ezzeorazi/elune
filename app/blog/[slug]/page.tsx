@@ -85,10 +85,31 @@ const mdComponents: Components = {
       {children}
     </blockquote>
   ),
-  a: ({ href, children }) => (
-    <a href={href} className="text-soft-gold underline underline-offset-2 hover:text-dark transition-colors duration-200" target="_blank" rel="noopener noreferrer">
-      {children}
-    </a>
+  a: ({ href, children }) => {
+    const internal = href?.startsWith("/") || href?.startsWith("#");
+    return (
+      <a
+        href={href}
+        className="text-soft-gold underline underline-offset-2 hover:text-dark transition-colors duration-200"
+        {...(internal ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+      >
+        {children}
+      </a>
+    );
+  },
+  table: ({ children }) => (
+    <div className="my-8 overflow-x-auto">
+      <table className="w-full border-collapse font-sans text-sm text-taupe">{children}</table>
+    </div>
+  ),
+  thead: ({ children }) => (
+    <thead className="bg-warm-beige/40 text-dark">{children}</thead>
+  ),
+  th: ({ children }) => (
+    <th className="text-left font-medium tracking-wide px-4 py-3 border-b border-soft-gold/40">{children}</th>
+  ),
+  td: ({ children }) => (
+    <td className="px-4 py-3 border-b border-warm-beige align-top">{children}</td>
   ),
   hr: () => (
     <hr className="border-soft-gold/30 my-10" />
