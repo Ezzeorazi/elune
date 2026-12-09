@@ -15,6 +15,8 @@ export async function POST(request: NextRequest) {
   const body = (await request.json()) as Product;
   await insertProduct(body);
   revalidatePath("/");
+  revalidatePath("/productos");
+  revalidatePath("/sitemap.xml");
   revalidatePath("/admin/products");
   return NextResponse.json({ ok: true });
 }
@@ -29,6 +31,8 @@ export async function PUT(request: NextRequest) {
   }
   await upsertProducts(body);
   revalidatePath("/");
+  revalidatePath("/productos");
+  revalidatePath("/sitemap.xml");
   revalidatePath("/admin/products");
   for (const p of body) revalidatePath(`/producto/${p.id}`);
   return NextResponse.json({ ok: true });

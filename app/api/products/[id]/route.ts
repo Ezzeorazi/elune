@@ -26,6 +26,8 @@ export async function PUT(
   const body = (await request.json()) as Product;
   await updateProduct(id, body);
   revalidatePath("/");
+  revalidatePath("/productos");
+  revalidatePath("/sitemap.xml");
   revalidatePath("/admin/products");
   revalidatePath(`/producto/${id}`);
   return NextResponse.json({ ok: true });
@@ -41,6 +43,9 @@ export async function DELETE(
   const { id } = await params;
   await deleteProduct(id);
   revalidatePath("/");
+  revalidatePath("/productos");
+  revalidatePath("/sitemap.xml");
   revalidatePath("/admin/products");
+  revalidatePath(`/producto/${id}`);
   return NextResponse.json({ ok: true });
 }
