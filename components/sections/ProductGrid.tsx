@@ -9,7 +9,8 @@ export default function ProductGrid({ products }: { products: Product[] }) {
       {products.map((product, i) => {
         const cta = product.options?.length ? "Personalizar" : "Ver producto";
         return (
-          <ScrollReveal key={product.id} delay={i * 0.1}>
+          // Stagger only within a row (max 4 columns) so later rows don't wait for earlier ones
+          <ScrollReveal key={product.id} delay={(i % 4) * 0.06}>
             <Link
               href={`/producto/${product.id}`}
               aria-label={`${cta}: ${product.name}`}

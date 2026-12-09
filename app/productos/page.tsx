@@ -2,6 +2,22 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ProductGrid from "@/components/sections/ProductGrid";
 import { getProducts } from "@/lib/data";
+import { groupProducts } from "@/lib/productGroups";
+import type { Product } from "@/lib/types";
+
+function GroupSection({ id, eyebrow, title, products }: { id: string; eyebrow: string; title: string; products: Product[] }) {
+  if (!products.length) return null;
+  return (
+    <section id={id} className="scroll-mt-28 mb-20 md:mb-24">
+      <div className="mb-10 text-center md:text-left">
+        <span className="font-sans text-xs tracking-[0.4em] text-soft-gold uppercase block mb-2">{eyebrow}</span>
+        <h2 className="font-serif text-3xl md:text-4xl text-dark">{title}</h2>
+        <div className="w-12 h-px bg-soft-gold mt-4 mx-auto md:mx-0" />
+      </div>
+      <ProductGrid products={products} />
+    </section>
+  );
+}
 
 const BASE_URL = "https://madebyelune.com";
 
@@ -22,7 +38,9 @@ export const metadata: Metadata = {
 };
 
 export default async function ProductosPage() {
-  const products = (await getProducts()).filter((p) => p.published);
+  const all = (await getProducts()).filter((p) => p.published);
+  const { christmas, events, rest } = groupProducts(all);
+  const products = [...christmas, ...events, ...rest];
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -88,10 +106,12 @@ export default async function ProductosPage() {
           </p>
         </div>
 
-        <ProductGrid products={products} />
+        <GroupSection id="navidad" eyebrow="Edición especial · Navidad 2026" title="Colección Navidad" products={christmas} />
+        <GroupSection id="eventos" eyebrow="Regalos y eventos" title="Jabones personalizados para regalos y eventos" products={events} />
+        <GroupSection id="coleccion" eyebrow="Para regalar y regalarse" title="Boxes y jabones artesanales" products={rest} />
 
         {/* CTA */}
-        <div className="mt-20 p-10 bg-warm-beige/30 text-center">
+        <div className="p-10 bg-warm-beige/30 text-center">
           <p className="font-serif text-2xl text-dark italic mb-3">
             ¿Buscas algo personalizado para tu evento?
           </p>

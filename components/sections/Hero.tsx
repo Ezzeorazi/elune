@@ -57,6 +57,16 @@ export default function Hero() {
           El arte de regalar con intención
         </motion.p>
 
+        {/* Focus line */}
+        <motion.p
+          className="font-sans text-xs sm:text-sm tracking-[0.25em] uppercase text-soft-gold -mt-6 mb-10"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.7 }}
+        >
+          Jabones personalizados para regalos y eventos
+        </motion.p>
+
         {/* CTA */}
         <motion.div
           className="flex flex-col sm:flex-row items-center gap-4"
@@ -65,16 +75,16 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.8 }}
         >
           <Link
-            href="/#productos"
+            href="/#navidad"
             className="inline-block bg-dark text-cream font-sans text-sm tracking-[0.2em] uppercase px-8 py-3.5 hover:bg-soft-gold transition-colors duration-500"
           >
-            Ver colección
+            Colección Navidad
           </Link>
           <Link
-            href="/#contacto"
+            href="/#eventos"
             className="inline-block border border-dark text-dark font-sans text-sm tracking-[0.2em] uppercase px-8 py-3.5 hover:border-soft-gold hover:text-soft-gold transition-colors duration-500"
           >
-            Hacer un pedido
+            Regalos y eventos
           </Link>
         </motion.div>
       </div>

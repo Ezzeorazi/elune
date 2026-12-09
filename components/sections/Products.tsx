@@ -2,38 +2,84 @@ import Link from "next/link";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import ProductGrid from "@/components/sections/ProductGrid";
 import { getProducts } from "@/lib/data";
+import { groupProducts } from "@/lib/productGroups";
+
+function BlockHeader({
+  eyebrow,
+  title,
+  text,
+}: {
+  eyebrow: string;
+  title: string;
+  text: string;
+}) {
+  return (
+    <ScrollReveal className="text-center mb-12 md:mb-16">
+      <span className="font-sans text-xs tracking-[0.4em] text-soft-gold uppercase mb-4 block">
+        {eyebrow}
+      </span>
+      <h2 className="font-serif text-4xl md:text-6xl text-dark">{title}</h2>
+      <p className="font-sans text-taupe text-base max-w-xl mx-auto leading-relaxed mt-6">
+        {text}
+      </p>
+      <div className="w-16 h-px bg-soft-gold mx-auto mt-6" />
+    </ScrollReveal>
+  );
+}
 
 export default async function Products() {
   const products = (await getProducts()).filter((p) => p.published);
-  const featured = products.slice(0, 4);
+  const { christmas, events, rest } = groupProducts(products);
+  const eventsBlock = events.length ? events : rest.slice(0, 4);
 
   return (
-    <section id="productos" className="py-24 md:py-36 bg-cream">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        <ScrollReveal className="text-center mb-16 md:mb-24">
-          <span className="font-sans text-xs tracking-[0.4em] text-soft-gold uppercase mb-4 block">
-            Nuestras Creaciones
-          </span>
-          <h2 className="font-serif text-5xl md:text-6xl text-dark">
-            Productos
-          </h2>
-          <p className="font-sans text-taupe text-base max-w-md mx-auto leading-relaxed mt-6">
-            Una selección de nuestros souvenirs, jabones artesanales y detalles
-            personalizados para bodas y eventos.
-          </p>
-          <div className="w-16 h-px bg-soft-gold mx-auto mt-6" />
-        </ScrollReveal>
+    <section id="productos" className="bg-cream">
+      {christmas.length > 0 && (
+        <div id="navidad" className="py-24 md:py-32 bg-warm-beige/25 scroll-mt-20">
+          <div className="max-w-7xl mx-auto px-6 lg:px-12">
+            <BlockHeader
+              eyebrow="Edición especial · Navidad 2026"
+              title="Colección Navidad"
+              text="Jabones artesanales con diseños navideños, listos para regalar: intercambios, regalos empresariales y detalles para toda la familia."
+            />
+            <ProductGrid products={christmas.slice(0, 4)} />
+            {christmas.length > 4 && (
+              <ScrollReveal className="text-center mt-12">
+                <Link
+                  href="/productos#navidad"
+                  className="inline-block font-sans text-sm tracking-[0.2em] uppercase text-cream bg-dark px-8 py-3 hover:bg-soft-gold transition-colors duration-500"
+                >
+                  Ver toda la colección navideña
+                </Link>
+              </ScrollReveal>
+            )}
+          </div>
+        </div>
+      )}
 
-        <ProductGrid products={featured} />
-
-        <ScrollReveal className="text-center mt-16" delay={0.2}>
-          <Link
-            href="/productos"
-            className="inline-block font-sans text-sm tracking-[0.25em] uppercase text-taupe border border-taupe/40 px-8 py-3 hover:border-soft-gold hover:text-soft-gold transition-colors duration-300"
-          >
-            Ver todos los productos
-          </Link>
-        </ScrollReveal>
+      <div id="eventos" className="py-24 md:py-32 scroll-mt-20">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12">
+          <BlockHeader
+            eyebrow="Regalos y eventos"
+            title="Jabones personalizados"
+            text="Souvenirs, regalos empresariales y detalles para bodas y celebraciones. Personalizamos aromas, colores, empaque y etiqueta con tu nombre o tu marca."
+          />
+          <ProductGrid products={eventsBlock} />
+          <ScrollReveal className="text-center mt-14 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link
+              href="/#contacto"
+              className="inline-block font-sans text-sm tracking-[0.2em] uppercase text-cream bg-dark px-8 py-3 hover:bg-soft-gold transition-colors duration-500"
+            >
+              Cotizar mi evento
+            </Link>
+            <Link
+              href="/productos"
+              className="inline-block font-sans text-sm tracking-[0.25em] uppercase text-taupe border border-taupe/40 px-8 py-3 hover:border-soft-gold hover:text-soft-gold transition-colors duration-300"
+            >
+              Ver todos los productos
+            </Link>
+          </ScrollReveal>
+        </div>
       </div>
     </section>
   );

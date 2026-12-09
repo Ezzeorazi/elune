@@ -17,13 +17,14 @@ export default function ScrollReveal({
   direction = "up",
 }: ScrollRevealProps) {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-60px" });
+  // Positive bottom margin: start the animation just before the element enters the viewport
+  const isInView = useInView(ref, { once: true, margin: "0px 0px 80px 0px" });
 
   const dirMap = {
-    up: { y: 40, x: 0 },
-    down: { y: -40, x: 0 },
-    left: { x: 40, y: 0 },
-    right: { x: -40, y: 0 },
+    up: { y: 24, x: 0 },
+    down: { y: -24, x: 0 },
+    left: { x: 24, y: 0 },
+    right: { x: -24, y: 0 },
     none: { x: 0, y: 0 },
   };
 
@@ -38,7 +39,7 @@ export default function ScrollReveal({
           : { opacity: 0, ...dirMap[direction] }
       }
       transition={{
-        duration: 0.75,
+        duration: 0.5,
         delay,
         ease: [0.25, 0.1, 0.25, 1],
       }}
