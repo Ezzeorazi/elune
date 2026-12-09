@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import Image from "next/image";
+import ProductImage from "@/components/ui/ProductImage";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { getProduct } from "@/lib/data";
@@ -126,15 +126,13 @@ export default async function ProductoPage({ params }: Props) {
 
           {/* ── Image ── */}
           <div
-            className="aspect-4/5 relative overflow-hidden w-full"
+            className="aspect-square relative overflow-hidden w-full"
             style={{ background: product.bg }}
           >
             {product.image ? (
-              <Image
+              <ProductImage
                 src={product.image}
                 alt={product.name}
-                fill
-                className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 priority
               />

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import ProductImage from "@/components/ui/ProductImage";
 import Link from "next/link";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import type { Product } from "@/lib/types";
@@ -25,13 +25,12 @@ export default function ProductGrid({
               style={{ background: product.bg }}
             >
               {/* Image area */}
-              <div className="aspect-4/5 relative overflow-hidden">
+              <div className="aspect-square relative overflow-hidden">
                 {product.image ? (
-                  <Image
+                  <ProductImage
                     src={product.image}
                     alt={product.name}
-                    fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-[1.06]"
+                    className="transition-transform duration-700 group-hover:scale-[1.04]"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   />
                 ) : (
